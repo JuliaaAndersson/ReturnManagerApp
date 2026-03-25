@@ -1,0 +1,131 @@
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReturnManager.Views.OverviewPage"
+             Title="ReturnManager">
+    <ScrollView>
+        <VerticalStackLayout
+    Spacing="20"
+    Padding="20">
+            <HorizontalStackLayout Spacing="10" Padding="20">
+                <Label Text="Filtrera på kategori:" VerticalOptions="Center"/>
+                <Picker x:Name="CategoryFilterPicker" SelectedIndexChanged="OnCategoryFilter">
+                    <Picker.Items>
+                        <x:String>Alla</x:String>
+                        <x:String>Verktyg</x:String>
+                        <x:String>El</x:String>
+                        <x:String>Kläder</x:String>
+                    </Picker.Items>
+                </Picker>
+            </HorizontalStackLayout>
+
+            <Label 
+         Text="Överblicks sidan "
+         Style="{StaticResource SubtitleLabel}"
+         VerticalOptions="Center" 
+         HorizontalOptions="Center" />
+
+            <CollectionView x:Name="ProductList" Margin="0,10">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="{StaticResource CardBackground}" StrokeShape="RoundRectangle 16" Padding="15" Margin="0,0,0,15">
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Opacity="0.88" Offset="0,4" Radius="8"/>
+                            </Border.Shadow>
+                            <Grid 
+                        ColumnDefinitions="*,*, Auto"
+                        RowDefinitions="Auto, Auto, Auto, Auto, Auto"
+                        ColumnSpacing="10"
+                        RowSpacing="5">
+                                <Label
+                             Text="{Binding ProductName}"
+                            Style="{StaticResource HeaderLabel}"
+                             FontAttributes="Bold"
+                            Grid.Row="0"
+                            Grid.Column="0"/>
+                                <Label Text="{Binding Category, StringFormat='Kategori: {0}'}" 
+                               Grid.Row="1" 
+                               Grid.Column="0" 
+                               TextColor="Gray"/>
+                                <Label
+                                Text="{Binding Quantity, StringFormat='Antal: {0}'}"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                TextColor="Gray"/>
+                                <Label Text="{Binding Price, StringFormat='Pris: {0} kr'}"
+                               Grid.Row="2"
+                               Grid.Column="0"
+                               FontSize="12"
+                               TextColor="Gray"/>
+                                <Label
+                            Text="{Binding Stock, StringFormat='Lagersaldo: {0} st'}"
+                               Grid.Row="2"
+                               Grid.Column="1"
+                               FontSize="12"
+                               TextColor="Gray"/>
+                                <Label
+                                Text="{Binding Created, StringFormat='Skapad: {0:yyyy-MM-dd HH:mm}'}"
+                                Grid.Row="3"
+                                Grid.Column="0"
+                                FontSize="12"
+                                TextColor="Gray"/>
+                                <VerticalStackLayout
+                            Grid.Column="2"
+                            Grid.RowSpan="3"
+                            Spacing="8"
+                            VerticalOptions="Center">
+
+                                    <Button
+                                  Text="Ändra"
+                                  Style="{StaticResource PrimaryButton}"
+                                  HeightRequest="40"
+                                  FontSize="12"
+                                  Clicked="OnClickedGoToUpdatePageAsync"/>
+                                    <Button
+                                 Text="Ta bort"
+                                 HeightRequest="40"
+                                 FontSize="12"
+                                 BackgroundColor="#DC2626"
+                                 TextColor="White"
+                                 CornerRadius="12"
+                                 Clicked="OnClickedDeletedProductAsync"/>
+                                </VerticalStackLayout>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Border BackgroundColor="{StaticResource CardBackground}" StrokeShape="RoundRectangle 16" Padding="15" Margin="0,15,0,10">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Opacity="0.88" Offset="0,4" Radius="8"/>
+                </Border.Shadow>
+                <Label
+            x:Name="totalAmountOfProductsLabel"
+            HorizontalOptions="End"
+            FontSize="18"
+            FontAttributes="Bold"/>
+            </Border>
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Button Text="Sortera på namn" Clicked="OnClickedSortedByName"/>
+                <Button Text="Sortera på pris" Clicked="OnClickedSortedByPrice"/>
+            </HorizontalStackLayout>
+
+            <VerticalStackLayout Spacing="15" Margin="0,10" HorizontalOptions="Center">
+                <Button
+            Text="Lägg till fler produkter"
+            Style="{StaticResource PrimaryButton }"
+            WidthRequest="200"
+            Clicked="OnClickedAddMoreProductsAsync"/>
+                <Button
+             Text="Skicka order"
+             Style="{StaticResource PrimaryButton }"
+            WidthRequest="150"
+            Clicked="OnClickedGoToConfirmationPageAsync"/>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+    
+</ContentPage>

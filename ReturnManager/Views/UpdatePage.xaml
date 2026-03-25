@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReturnManager.Views.UpdatePage"
+             Title="ReturnManager">
+    <VerticalStackLayout
+        Spacing="25"
+        Padding="20"
+        HorizontalOptions="Center">
+        
+        <Border
+              BackgroundColor="{StaticResource CardBackground}"
+              StrokeShape="RoundRectangle 20"
+              HorizontalOptions="Center"
+              WidthRequest="350"
+              Padding="20">
+            <Border.Shadow>
+                <Shadow Brush="Black" Opacity="0.1" Offset="0,4" Radius="10"/>
+            </Border.Shadow>
+            
+            <VerticalStackLayout
+                     Spacing="10">
+                <Label
+                    Text="Artikel"
+                    Style="{StaticResource SubtitleLabel}"
+                    HorizontalOptions="Center"/>
+                <Label
+                    x:Name="productNameLabel"
+                    Style="{StaticResource HeaderLabel}"
+                    HorizontalOptions="Center"/>
+                <Label
+                    x:Name="CategoryLabel"
+                    TextColor="Gray"
+                     HorizontalOptions="Center"/>
+                <Label
+                    x:Name="PriceLabel"
+                    TextColor="Gray"
+                    HorizontalOptions="Center"/>
+                    <Label
+                         x:Name="quantityLabel"
+                        TextColor="Gray"
+                         HorizontalOptions="Center"/>
+                <Label
+                     Text="{Binding Stock, StringFormat='Lagersaldo: {0} kr'}"
+                     Grid.Row="2"
+                     Grid.Column="1"
+                     FontSize="12"
+                     TextColor="Gray"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+            <Button
+                 Text="-"
+                 WidthRequest="60"
+                 HeightRequest="60"
+                 CornerRadius="30"
+                 Style="{StaticResource PrimaryButton}"
+                 Clicked="OnClickedMinusUpdatedProductAsync"/>
+
+            <Label
+                x:Name="NewNumberText"
+                Text="0"
+                FontSize="Header"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                WidthRequest="50"
+                VerticalOptions="Center"/>
+
+            <Button
+                 Text="+"
+                 WidthRequest="60"
+                 HeightRequest="60"
+                 CornerRadius="30"
+                 Style="{StaticResource PrimaryButton}"
+                 Clicked="OnClickedPlusUpdatedProductAsync"/>
+        </HorizontalStackLayout>
+
+        <Button
+             Text="Klar"
+             Padding="20"
+             WidthRequest="150"
+             Style="{StaticResource PrimaryButton}"
+             VerticalOptions="Center"
+             Clicked="OnClickedUpdatedProductAsync"/>
+        
+    </VerticalStackLayout>
+</ContentPage>

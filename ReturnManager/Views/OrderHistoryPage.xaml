@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReturnManager.Views.OrderHistoryPage"
+             Title="ReturnManager">
+    <VerticalStackLayout
+        Spacing="20"
+        Padding="20">
+        <Label
+            Text="Orderhistorik"
+            Style="{StaticResource HeaderLabel}"
+            HorizontalOptions="Center"/>
+        
+        <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+            <Button Text="Visa Alla" Clicked="OnClickedShowAll"/>
+            <Button Text="Verktyg" Clicked="OnClickedFilterCategoryTools"/>
+            <Button Text="El" Clicked="OnClickedFilterCategoryEl"/>
+            <Button Text="Kläder" Clicked="OnClickedFilterCategoryClothes"/>
+            <Button Text="Pris > 100" Clicked="OnClickedFilterPriceAbove100"/>
+        </HorizontalStackLayout>
+
+        <CollectionView x:Name="ProductList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border 
+                        BackgroundColor="{StaticResource CardBackground}"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="12"
+                        Margin="0,0,0,15">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Opacity="0.05" Offset="0,4" Radius="6"/>
+                        </Border.Shadow>
+                        
+                        <VerticalStackLayout Spacing="6">
+                            <Label
+                                 Text="{Binding OrderId, StringFormat='Ordernummer: {0}'}"
+                                 Style="{StaticResource HeaderLabel}"/>
+                            <CollectionView ItemsSource="{Binding Products}"
+                                            SelectionMode="None">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                            <Label Text="{Binding ProductName}"/>
+                                            <Label Text="{Binding Quantity, StringFormat='Antal: {0}'}"
+                                                   Grid.Column="1"
+                                                   FontAttributes="Bold"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                            <BoxView HeightRequest="1"
+                                     BackgroundColor="#E5E7EB"
+                                     Margin="0,5"/>
+                            <Label
+                                 Text="{Binding ProductsCount, StringFormat='Antal produkter: {0}'}"
+                                 FontAttributes="Bold"/>
+                            <Label
+                                Text="{Binding ProductSum, StringFormat='Totalt antal : {0}'}"
+                                FontAttributes="Bold"/>
+                            <Label
+                                Text="{Binding TotalPrice, StringFormat='Totalt pris: {0} kr'}"
+                                FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+
+        <Button
+            Text="Tillbaka"
+            Style="{StaticResource PrimaryButton}"
+            WidthRequest="200"
+            HorizontalOptions="Center"
+            Margin="0,10,0,0"
+            Clicked="OnClickedBackToMainPageAsync"/>
+    </VerticalStackLayout>
+</ContentPage>

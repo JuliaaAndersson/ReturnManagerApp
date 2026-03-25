@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReturnManager.Views.TypeInPage"
+             Title="ReturnManager">
+    <VerticalStackLayout
+        Padding="30"
+        Spacing="25">
+        
+        <Label
+             Text="Vänligen ange namnet på artikeln"
+             Style="{StaticResource SubtitleLabel}"
+             HorizontalOptions="Center"/>
+        <Border
+            BackgroundColor="White"
+            StrokeShape="RoundRectangle 12"
+            Padding="10"
+            Shadow="0,2,6,Black"
+            Margin="0,5">
+            <Entry
+                 x:Name="ArticleNumberEntry"
+                 Placeholder="Artikelnumret:"/>
+        </Border>
+        
+        <Label
+            x:Name="errorLabel"
+            TextColor="Red"
+            FontSize="11"
+            IsVisible="False"/>
+
+        <CollectionView x:Name="AvailableArticles" HeightRequest="120">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout Orientation="Horizontal" Spacing="10">
+                        <Label Text="{Binding ArticleNumber}" FontAttributes="Bold"/>
+                        <Label Text="{Binding ProductName}" TextColor="Gray"/>
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            
+        </CollectionView>
+        <Button
+              Text="Bekräfta"
+              WidthRequest="150"
+              Style="{StaticResource PrimaryButton}"
+              Clicked="OnClickedGoToNumberPageAsync"/>
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReturnManager.Views.LoginPage"
+             Title="ReturnManager">
+    <VerticalStackLayout
+        Padding="30,0"
+        Spacing="25">
+
+        <Label
+            Text="Vänligen ange användarnamn samt lösenord nedan"
+            Style="{StaticResource HeaderLabel}"
+            HorizontalOptions="Center"/>
+
+        <Border
+             BackgroundColor="White"
+             StrokeShape="RoundRectangle 12"
+             Padding="10"
+             Shadow="0,2,6,Black"
+             Margin="0,5">
+            <Entry
+                 x:Name="Username"
+                 Placeholder="Användarnamn"/>
+        </Border>
+        
+        <Border
+              BackgroundColor="White"
+              StrokeShape="RoundRectangle 12"
+              Padding="10"
+              Shadow="0,2,6,Black"
+              Margin="0,5">
+            <Grid>
+                <Entry
+                    x:Name="Password"
+                    IsPassword="True"
+                    Placeholder="Lösenord"/>
+                <Button
+                    Text="👁"
+                    VerticalOptions="Center"
+                    HorizontalOptions="End"
+                    WidthRequest="40"
+                    Clicked="OnClickedPasswordVisibility"/>
+            </Grid>
+        </Border>
+
+        <Button
+            Text="Logga in"
+            Style="{StaticResource PrimaryButton}"
+            WidthRequest="200"
+            Clicked="OnClickedGoBackToMainPageAsync"/>
+
+
+    </VerticalStackLayout>
+</ContentPage>

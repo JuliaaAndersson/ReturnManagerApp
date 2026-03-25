@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReturnManager.Views.NumberPage"
+             Title="ReturnManager">
+    <VerticalStackLayout
+        Spacing="10"
+        Padding="20">
+
+        <Border
+              BackgroundColor="{StaticResource CardBackground}"
+              StrokeShape="RoundRectangle 16"
+              HorizontalOptions="Center"
+              WidthRequest="350"
+              Padding="20">
+            <Border.Shadow>
+                <Shadow Brush="Black" Opacity="0.1" Offset="0,4" Radius="10"/>
+            </Border.Shadow>
+            
+            <VerticalStackLayout
+                        Spacing="12">
+                <Label
+                     Text="Vald artikel:"
+                     Style="{StaticResource SubtitleLabel}"
+                     HorizontalOptions="Center"/>
+                <Label
+                      x:Name="artNumberLabel"
+                      Style="{StaticResource HeaderLabel}"
+                      HorizontalOptions="Center"/>
+                <Label
+                    x:Name="ProductNameLabel"
+                    Style="{StaticResource SubtitleLabel}"
+                    HorizontalOptions="Center"/>
+                <Label
+                    x:Name="CategoryLabel"
+                    Style="{StaticResource SubtitleLabel}"
+                    HorizontalOptions="Center"/>
+                <Label
+                    x:Name="PriceLabel"
+                    Style="{StaticResource SubtitleLabel}"
+                    HorizontalOptions="Center"/>
+
+
+            </VerticalStackLayout>
+        </Border>
+
+        <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+            <Button
+                  Text="-"
+                  WidthRequest="60"
+                  HeightRequest="60"
+                  CornerRadius="30"
+                  Style="{StaticResource PrimaryButton}"
+                  Clicked="OnClickedMinusNumberAsync"/>
+            <Label
+                x:Name="NumberText"
+                Text="0"
+                FontSize="Header"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                WidthRequest="50"
+                VerticalOptions="Center"/>
+            <Button
+                Text="+"
+                WidthRequest="60"
+                HeightRequest="60"
+                CornerRadius="30"
+                Style="{StaticResource PrimaryButton}"
+                Clicked="OnClickedPlusNumberAsync"/>
+
+        </HorizontalStackLayout>
+
+        <Button
+             Text="Nästa sida"
+             Padding="20"
+             WidthRequest="150"
+             Style="{StaticResource PrimaryButton}"
+             VerticalOptions="Center"
+             Clicked="OnClickedGoToOverviewPageAsync"/>
+
+    </VerticalStackLayout>
+</ContentPage>
